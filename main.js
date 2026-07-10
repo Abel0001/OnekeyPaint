@@ -35,8 +35,8 @@ document.addEventListener('mousemove', (e)=>{
 })
 let pressTimer = 0.0
 let doubleTapTimer = 0.0
-let mouseX
-let mouseY
+let mouseX = 0
+let mouseY = 0
 let buttonHeld = false
 window.addEventListener("keydown", (e) => {
     if(e.key == "f"){
@@ -47,8 +47,6 @@ window.addEventListener("keydown", (e) => {
         ctx.fillStyle = colors[Object.keys(colors)[choosenColor]];
         ctx.fill();
     }
-    if(Date.now() - doubleTapTimer < 200) exportImage()
-    doubleTapTimer = 0
 }
 )
 window.addEventListener("keyup", (e) => {if(e.key == "f") 
@@ -60,7 +58,11 @@ window.addEventListener("keyup", (e) => {if(e.key == "f")
     }
     buttonHeld = false
     pressTimer = 0
+        if(Date.now() - doubleTapTimer < 300){ exportImage()
+            return;
+        }
     doubleTapTimer = Date.now()
-}
+
+    }
 
 })
