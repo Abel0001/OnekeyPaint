@@ -9,7 +9,7 @@ body{
 }
 .drawing-container{
     display: flex;
-    
+    height: 100dvh;
 }
 .active-color{
 scale: 150%;
