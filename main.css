@@ -1,4 +1,23 @@
 body{
-    margin: auto;
+    margin: 0 auto;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(221, 221, 221);
+}
+#canvas{
+    margin: 0 auto;
+    background-color: white;
+}
+.drawing-container{
+    display: flex;
+    
+}
+.active-color{
+scale: 150%;
+-webkit-box-shadow: 0px 10px 8px -7px #00000079, 5px 5px 4px 4px #00000079; 
+box-shadow: 0px 10px 8px -7px #00000079, 5px 5px 4px 4px #00000079;
+}
+#colors{
+        display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    
 }
