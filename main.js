@@ -8,7 +8,11 @@ function onLoad(){
     colorDiv = document.getElementById("colors")
     canvas = document.getElementById("canvas")
     ctx = canvas.getContext("2d")
+    exportBtn = document.getElementById("exportbtn")
     renderColors()
+    exportBtn.addEventListener('click', (e)=>{e.preventDefault()})
+exportBtn.addEventListener('mouseover', ()=>{isHoverExportBtn = true})
+exportBtn.addEventListener('mouseout', ()=>{isHoverExportBtn = false})
 }
 function renderColors(){
     colorDiv.innerHTML = ""
@@ -18,9 +22,15 @@ function renderColors(){
 
 }
 function exportImage(){
-    window.open(document.getElementById("canvas").toDataURL("image/png"),'_blank')
+    let img = document.getElementById("canvas").toDataURL("image/png",'_blank')
+    let tempDown = document.createElement("a")
+    tempDown.href = img;
+    tempDown.download = "drawing.png"
+    document.body.appendChild(tempDown)
+    tempDown.click()
+    document.body.removeChild(tempDown)
     doubleTapTimer = 0
-    pressTimer = 0
+    pressTimer = Date.now()
     buttonHeld = false
 }
 document.addEventListener('mousemove', (e)=>{
@@ -38,17 +48,27 @@ let doubleTapTimer = 0.0
 let mouseX = 0
 let mouseY = 0
 let buttonHeld = false
+let isHoverExportBtn = false
+let exportBtn;
 window.addEventListener("keydown", (e) => {
     if(e.key == "f"){
-        if(!e.repeat) pressTimer = Date.now()
+        if(!e.repeat) {
+            pressTimer = Date.now()
+            if(isHoverExportBtn) exportImage()
+
+        }
     buttonHeld = true
                 ctx.beginPath();
         ctx.arc((mouseX - canvas.getBoundingClientRect().left) * (canvas.width / canvas.getBoundingClientRect().width), (mouseY- canvas.getBoundingClientRect().top) *(canvas.height / canvas.getBoundingClientRect().height), 3, 0, 2 * Math.PI);
         ctx.fillStyle = colors[Object.keys(colors)[choosenColor]];
         ctx.fill();
+
     }
 }
 )
+
+
+
 window.addEventListener("keyup", (e) => {if(e.key == "f") 
 {
     if(Date.now() - pressTimer < 300){
@@ -58,11 +78,10 @@ window.addEventListener("keyup", (e) => {if(e.key == "f")
     }
     buttonHeld = false
     pressTimer = 0
-        if(Date.now() - doubleTapTimer < 300){ exportImage()
-            return;
+            
         }
     doubleTapTimer = Date.now()
 
     }
 
-})
+)

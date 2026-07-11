@@ -10,8 +10,15 @@
 <body>
     <div class="intro">
         <h1>Onekey Paint</h1>
-        <h2>Hold "f" to draw, press "f" to switch colors(still draws tho, ink leakage), double tap "f" to export as png</h2>
+        <h2>Hold "f" to draw, press "f" to switch colors(still draws tho, ink leakage)</h2>
+        <div style="display: inline-flex; margin-bottom: 8px;">
+            <button id="exportbtn">Export</button>
+            <p>
+                Hover over and press "f" to export"
+            </p>
+        </div>
     </div>
+
     <div class="drawing-container">
         <div id="colors"></div>
         <canvas id="canvas" width="500" height="500"></canvas>
